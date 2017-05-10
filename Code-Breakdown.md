@@ -3,6 +3,9 @@
 
 The code for making the car autonomously drive is called autoDrive and can be found in the code tab of the repository.
 
+There are four different functions that control the motion of the car: forward(), turnLeft(), turnRight(), and stopCar().
+For forward(), IdigitalWrite both the left and right side motors high. For stopCar(), I digitalWrite the left and right motors low. For turnLeft(), I write the left motors high and the right motors low. I include a delay of 300ms--this is enough time so that the car executes about a 90 degree turn. For turnRight, I digitalWrite the right motors high and the left motors low, and again I include that delay. 
+
 ## Transmitter Node
 ![transm](https://github.com/youngwae/ECE387-RealFinal/blob/master/transmitter.JPG)
 
