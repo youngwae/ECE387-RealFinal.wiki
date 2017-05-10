@@ -24,6 +24,8 @@ The servo motor is interfaced with the Arduino Uno. It is able to rotate from 0 
 
 In order to allow the receiver and transmitter nodes to communicate with each other, I used radio frequency communication, via two nRF24L01+ (RF24) transceivers. The nRF24L01+ can be bought for around $1. It can act as both a transmitter and receiver. It operates using 3.3V and uses SPI protocol to interface with the Arduino’s registers. It has up to 6 unique communication channels called "pipes". Each one has a unique address which must be specified in the code for each module that is used. I used two RF24 chips, so my project only uses 1 pipe. 
 
+For this project, I use the RF24 chips to send and receive data on the state that the car is in, specifically whether it is driving forward or if it has stopped. 
+
 
 
 
