@@ -31,3 +31,5 @@ For this project, I use the RF24 chips to send and receive data on the state tha
 
 ## LCD Screen
 ![lcd](https://github.com/youngwae/ECE387-RealFinal/blob/master/LCD.JPG)
+
+I have included in my project an LCD screen to display a message whether the car is moving forward or if it has stopped. The LCD is part of the receiver node. It is connected to the arduino which is programmed to have the screen display one of the two messages depending on the data that it is receiving from the transmitter node. The messages are "Forward" and "Stopped". 
