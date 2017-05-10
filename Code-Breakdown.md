@@ -6,7 +6,9 @@ The code for making the car autonomously drive is called autoDrive and can be fo
 ## Transmitter Node
 ![transm](https://github.com/youngwae/ECE387-RealFinal/blob/master/transmitter.JPG)
 
-The code for the transmitter node is called TransmitterInterrupt and can be found in the code tab of the repository.
+The code for the transmitter node is called TransmitterInterrupt and can be found in the code tab of the repository. The purpose of the transmitter node is to get input from the car and read in what state the car is in--turning, forward, stopped--and then send that data to the receiver node where the state will be displayed on an LCD screen.
+
+The receiver node is comprised solely of an arduino uno and RF24 chip. The RF24 chip requires the libraries SPI and RF24 to be included. I attach the RF24 module control pins to 7 & 8 and set an address for the communication pipe. The data that I will be sending is called movement and is of type int. In order to read in what state the car is in I used two interrupts. One to tell when the car is moving forward and one for when the car is stopped, they are attached to the arduio pins 2 and 3 respectively.
 
 ### Receiver Node
 ![rec](https://github.com/youngwae/ECE387-RealFinal/blob/master/receiver.JPG)
