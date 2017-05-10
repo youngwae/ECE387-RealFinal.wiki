@@ -16,9 +16,13 @@ For this project I ended up using 3 arduino unos as my microcontrollers. One to 
 
 The HR-SR04 UltraSonic Sensor is interfaced with the Arduino Uno. The HR-SR04 can be bought for around $3. The UltraSonic sensor is a sonar based and range finding chip. The chip contains a receiver and a transmitter which are easily located on the outside. The transmitter sends out 8 bursts of “pings” which are sent out and come back to the receiver. The receiver uses a timer and a clock cycle to determine how long the "ping" was sent out and returned back. The sensor is effective for detecting how far away objects are, and is desirable because it is not dependent on light. The range of this sensor is from about 2cm to 400cm.
 
+The servo motor is interfaced with the Arduino Uno. It is able to rotate from 0 to 180 degrees. It can be bought for less the $6. The Servo motor uses 3 pins to control its functions. It requires a power supply pin (5V), ground pin, and a signal pin that goes to the microcontroller. For this project, I have mounted the ultrasonic sensor on top of the servo motor. This allows the ultrasonic to “sweep” back and forth scanning the room so that the car will not drive into anything.
+
 
 ## RF24
 ![rf](https://github.com/youngwae/ECE387-RealFinal/blob/master/RF24.JPG)
+
+In order to allow the receiver and transmitter nodes to communicate with each other, I used radio frequency communication, via two nRF24L01+ (RF24) transceivers. 
 
 
 ## LCD Screen
