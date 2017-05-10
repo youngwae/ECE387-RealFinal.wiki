@@ -1,7 +1,6 @@
-### Components You Will Need 
-
 
 ## Elegoo Robot Car Kit
+![kit](https://github.com/youngwae/ECE387-RealFinal/blob/master/carKit.JPG)
 
 
 
