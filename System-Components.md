@@ -2,13 +2,19 @@
 ## Elegoo Robot Car Kit
 ![kit](https://github.com/youngwae/ECE387-RealFinal/blob/master/carKit.JPG)
 
+In order to build this car you will need to purchase the Elegoo Robot Car Kit. I bought it off of Amazon for about $70. It contains most of the components that you will need such as: the infrastructure of the car--wheels, motors, body--as well as a variety of sensors including the ultrasonic and servo motor that you will need. It also comes with an arduino uno and rechargeable battery pack. 
+
 
 
 ## Arduino Uno
 ![arduino](https://github.com/youngwae/ECE387-RealFinal/blob/master/arduino.JPG)
 
+For this project I ended up using 3 arduino unos as my microcontrollers. One to read and write data to the car, one to act as a transmitter node, and one to be my receiver node. The transmitter node is reading in data from the car's arduino on what the car is doing, and then transmits that data via RF24 chip to the receiver node.
+
 ## Ultrasonic Sensor with Servo
 ![sonicServo](https://github.com/youngwae/ECE387-RealFinal/blob/master/ultrasonicServo.JPG)
+
+The HR-SR04 UltraSonic Sensor is interfaced with the Arduino Uno. The HR-SR04 can be bought for around $3. The UltraSonic sensor is a sonar based and range finding chip. The chip contains a receiver and a transmitter which are easily located on the outside. The transmitter sends out 8 bursts of “pings” which are sent out and come back to the receiver. The receiver uses a timer and a clock cycle to determine how long the "ping" was sent out and returned back. The sensor is effective for detecting how far away objects are, and is desirable because it is not dependent on light. The range of this sensor is from about 2cm to 400cm.
 
 
 ## RF24
