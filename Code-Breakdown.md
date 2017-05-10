@@ -11,6 +11,14 @@ The code for the transmitter node is called TransmitterInterrupt and can be foun
 ### Receiver Node
 ![rec](https://github.com/youngwae/ECE387-RealFinal/blob/master/receiver.JPG)
 
-The code for the receiver node is called receiverInterrupt and can be found in the code tab of the repository.
+The code for the receiver node is called receiverInterrupt and can be found in the code tab of the repository. I will walk throught my code for it here.
+
+Since the receiver node uses the RF24 and LCD screen, there are a few libraries that needed to be included: SPI, RF24, and LiquidCrystal. Then I need to declare which pins on the arduino are being used for the LCD screen (10,9,6,5,4,3). Next I attach the RF24 module control pins to 7 & 8 and set an address for the communication pipe. Then I declare my variables. I have two flags of boolean type: forward and stopped to indicate the state the car is in. I also declare the variable that I will be reading in via the RF module--I call this int movement like I did above. This is all done before the setup.
+
+In the setup void I need to activate the RF24 by using the command radio.begin() and set it to communicate on the same channel as the transmitter, radio.setChannel(). Then I tell the RF24 that it is going to be receiving on the first pipe and to begin listening. The commands used are radio.openReadingPipe(1,pipe1); and radio.startListening(). 
+
+Now for the code in the loop void. We start with the if statement: if (radio.available()). This tells the arduino to only enter this section of code if there is data to read. Meaning that the RF modules are communicating with each other. Then I want to read in the data that is being sent, so I use the command radio.read(). Then I use two case statements that are essentially saying if your are receiving a 1 then bool forward is true and if you are receiving a 4 then bool stopped is true. Depending on whether these variables are true or false determines the message that is printed on the LCD. To do this I use two separate if statements. If stopped is true then print "Stopped" and if forward is true then print "Forward". I also include the command lcd.clear() in the beginning of both if statements so that the screen resets each time.
+
+
 
 
