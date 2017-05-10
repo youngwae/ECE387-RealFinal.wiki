@@ -8,7 +8,7 @@ The only library needed for this code is the servo library. It is important to n
 There are four different functions that control the motion of the car: forward(), turnLeft(), turnRight(), and stopCar().
 For forward(), IdigitalWrite both the left and right side motors high. For stopCar(), I digitalWrite the left and right motors low. For turnLeft(), I write the left motors high and the right motors low. I include a delay of 300ms--this is enough time so that the car executes about a 90 degree turn. For turnRight, I digitalWrite the right motors high and the left motors low, and again I include that delay. 
 
-I then have three functions that control the ultrasonic/servo sensor to detect if there are objects: scanAhead(), scanLeft(), and scanRight(). ScanRight() is the same as ScanLeft() except that the servo points the ultrasonic to the right instead of the left.
+I then have three functions that control the ultrasonic/servo sensor to detect if there are objects: scanAhead(), scanLeft(), and scanRight(). In my function scanAhead(), i set the position of the servo to 60 so that the ultrasonic is facing straight ahead of the car. Then I activate the ultrasonic by writing the Trig pin low and high. All of these functions are the same except for the direction in which the ultrasonic is facing which is controlled by the servo motor by using the command myservo.write(). 
 
 
 
