@@ -8,7 +8,11 @@ The code for making the car autonomously drive is called autoDrive and can be fo
 
 The code for the transmitter node is called TransmitterInterrupt and can be found in the code tab of the repository. The purpose of the transmitter node is to get input from the car and read in what state the car is in--turning, forward, stopped--and then send that data to the receiver node where the state will be displayed on an LCD screen.
 
-The receiver node is comprised solely of an arduino uno and RF24 chip. The RF24 chip requires the libraries SPI and RF24 to be included. I attach the RF24 module control pins to 7 & 8 and set an address for the communication pipe. The data that I will be sending is called movement and is of type int. In order to read in what state the car is in I used two interrupts. One to tell when the car is moving forward and one for when the car is stopped, they are attached to the arduio pins 2 and 3 respectively.
+The receiver node is comprised solely of an arduino uno and RF24 chip. The RF24 chip requires the libraries SPI and RF24 to be included. I attach the RF24 module control pins to 7 & 8 and set an address for the communication pipe. The data that I will be sending is called movement and is of type int. In order to read in what state the car is in I used two interrupts. One to tell when the car is moving forward and one for when the car is stopped, they are attached to the arduio pins 2 and 3 respectively. 
+
+In the setup, I need to activate the RF24 by using the command radio.begin() and set it to communicate on the same channel as the transmitter, radio.setChannel(). Then I tell the RF24 that it is going to be writing on the first pipe,  radio.openWritingPipe(pipe1). Next, I attach my interrupts. I have both set to rising mode, which means they are triggered when the pin goes from low to high. If a high signal is sent to the forward pin, then movement becomes equal to 1. If a high is sent to the stopped pin, then movement becomes equal to 4. I am then transmitting this data to the receiver node, where it will be interpreted, by using the command radio.write().
+
+I added the interrupts to my code because the state of the car was changing quickly and would not transmit the correct state. The interrupts fixed this and now the code runs smoothly.
 
 ### Receiver Node
 ![rec](https://github.com/youngwae/ECE387-RealFinal/blob/master/receiver.JPG)
